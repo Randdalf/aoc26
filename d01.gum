@@ -1,0 +1,31 @@
+import aoc
+
+export fn part1(input):
+    counts = {}
+    for id in input.split("\r\n"):
+        id = int(id)
+        if id in counts:
+            counts[id] += 1
+        else:
+            counts.add(id, 0)
+            
+    result = 1
+
+    for i in 0...3:
+        hi_id = nil
+        hi_count = nil
+        for id in counts:
+            count = counts[id]
+            if hi_id == nil or count > hi_count:
+                hi_id = id
+                hi_count = count
+        counts.remove(hi_id)
+        result *= hi_id
+
+    return result
+
+export fn part2(input):
+    pass
+
+if is_main():
+    aoc.solve(1, part1, part2)
