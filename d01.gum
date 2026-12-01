@@ -1,6 +1,6 @@
 import aoc
 
-fn solve(input, pred):
+fn solve(input, cmp):
     counts = {}
     for id in input.split("\r\n"):
         id = int(id)
@@ -16,7 +16,7 @@ fn solve(input, pred):
         best_count = nil
         for id in counts:
             count = counts[id]
-            if best_id == nil or pred(count, best_count):
+            if best_id == nil or cmp(count, best_count):
                 best_id = id
                 best_count = count
         counts.remove(best_id)
