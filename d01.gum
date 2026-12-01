@@ -1,6 +1,6 @@
 import aoc
 
-export fn part1(input):
+fn solve(input, pred):
     counts = {}
     for id in input.split("\r\n"):
         id = int(id)
@@ -12,20 +12,28 @@ export fn part1(input):
     result = 1
 
     for i in 0...3:
-        hi_id = nil
-        hi_count = nil
+        best_id = nil
+        best_count = nil
         for id in counts:
             count = counts[id]
-            if hi_id == nil or count > hi_count:
-                hi_id = id
-                hi_count = count
-        counts.remove(hi_id)
-        result *= hi_id
+            if best_id == nil or pred(count, best_count):
+                best_id = id
+                best_count = count
+        counts.remove(best_id)
+        result *= best_id
 
     return result
 
+
+export fn part1(input):
+    fn gt(a, b):
+        return a > b
+    return solve(input, gt)
+
 export fn part2(input):
-    pass
+    fn lt(a, b):
+        return a < b
+    return solve(input, lt)
 
 if is_main():
     aoc.solve(1, part1, part2)
