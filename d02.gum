@@ -1,0 +1,23 @@
+import aoc
+import math
+
+colors = "roygbv"
+
+export fn part1(input):
+    at = 0
+    dist = 0
+    m = colors.len()
+    for c in input:
+        n = colors.find(c)
+        if n <= at:
+            dist += n + 6 - at 
+        else:
+            dist += n - at
+        at = n
+    return dist
+
+export fn part2(input):
+    pass
+
+if is_main():
+    aoc.solve(2, part1, part2)

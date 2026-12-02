@@ -20,3 +20,10 @@ fn test(day, part, solver, example, expected):
 import d01
 test(1, 1, d01.part1, 1, 186276)
 test(1, 2, d01.part2, 1, 193050)
+
+# Day 2
+import d02
+test(2, 1, d02.part1, 1, 16)
+test(2, 1, d02.part1, 2, 11)
+test(2, 1, d02.part1, 3, 30)
+test(2, 1, d02.part1, 4, 35)
