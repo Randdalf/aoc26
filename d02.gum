@@ -1,5 +1,4 @@
 import aoc
-import math
 
 colors = "roygbv"
 
