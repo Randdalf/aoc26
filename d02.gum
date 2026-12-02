@@ -3,21 +3,36 @@ import math
 
 colors = "roygbv"
 
+fn dist(a, b):
+    return b - a + int(b <= a) * colors.len()
+
 export fn part1(input):
     at = 0
-    dist = 0
-    m = colors.len()
+    result = 0
     for c in input:
         n = colors.find(c)
-        if n <= at:
-            dist += n + 6 - at 
-        else:
-            dist += n - at
+        result += dist(at, n)
         at = n
-    return dist
+    return result
 
 export fn part2(input):
-    pass
+    order = colors[0] + colors[(colors.len()-1)..1]
+
+    counts = {}
+    for c in colors:
+        counts[c] = 0
+    for c in input:
+        counts[c] += 1
+
+    at = 0
+    result = 0
+    for c in order:
+        k = counts[c]
+        if k < 1: continue
+        n = colors.find(c)
+        result += dist(at, n) + (k - 1) * colors.len()
+        at = n
+    return result
 
 if is_main():
     aoc.solve(2, part1, part2)
