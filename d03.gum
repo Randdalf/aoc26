@@ -1,0 +1,51 @@
+import aoc
+import math
+
+export fn part1(input):
+    rows = input.split("\r\n")
+
+    width = rows[0].len()
+    height = rows.num()
+
+    trees = {}
+    y = 0
+    for row in rows:
+        x = 0
+        width = row.len()
+        for cell in row:
+            if cell == "#":
+                trees.add((x, y))
+            x += 1
+        y += 1
+
+    num_squares = 0
+
+    for tree in trees:
+        tx = tree[0]
+        ty = tree[1]
+
+        max_size = math.min(width - tx - 1, height - ty - 1)
+        if max_size < 1:
+            continue
+
+        for size in 1..max_size:
+            bx = tx + size
+            if (bx, ty) not in trees:
+                continue
+
+            by = ty + size
+            if (tx, by) not in trees:
+                continue
+
+            if (bx, by) not in trees:
+                continue
+
+            num_squares += 1
+
+    return num_squares
+
+export fn part2(input):
+    pass
+
+if is_main():
+    aoc.solve(3, part1, part2)

@@ -31,3 +31,16 @@ test(2, 1, d02.part2, 5, 32)
 test(2, 1, d02.part2, 6, 33)
 test(2, 1, d02.part2, 7, 55)
 test(2, 1, d02.part2, 8, 103)
+
+# Day 3
+import d03
+test(3, 1, d03.part1, 1, 1)
+test(3, 1, d03.part1, 2, 1)
+test(3, 1, d03.part1, 3, 1)
+test(3, 1, d03.part1, 4, 1)
+test(3, 1, d03.part1, 5, 2)
+test(3, 1, d03.part1, 6, 2)
+test(3, 1, d03.part1, 7, 2)
+test(3, 1, d03.part1, 8, 2)
+test(3, 1, d03.part1, 9, 5)
+test(3, 1, d03.part1, 10, 30)
