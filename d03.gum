@@ -1,9 +1,8 @@
 import aoc
-import math
 
-export fn part1(input):
+fn solve(input, with_rotations):
+    # Build a set containing all tree coordinates.
     rows = input.split("\r\n")
-
     width = rows[0].len()
     height = rows.num()
 
@@ -18,34 +17,50 @@ export fn part1(input):
             x += 1
         y += 1
 
-    num_squares = 0
+    # Test each tree to check if it is the upper left corner of one or more squares.
+    fn is_square(tx, ty, dx, dy):
+        for i in 0...3:
+            # Check if the next corner is a tree.
+            tx += dx
+            ty += dy
+            if (tx, ty) not in trees:
+                return false
+
+            # Rotate the delta by 90 degrees.
+            ndx = -dy
+            ndy = dx
+            dx = ndx
+            dy = ndy
+        return true
+
+    num_squares = 0    
 
     for tree in trees:
         tx = tree[0]
         ty = tree[1]
 
-        max_size = math.min(width - tx - 1, height - ty - 1)
-        if max_size < 1:
+        max_x = width - tx - 1
+        if max_x < 1:
             continue
 
-        for size in 1..max_size:
-            bx = tx + size
-            if (bx, ty) not in trees:
-                continue
-
-            by = ty + size
-            if (tx, by) not in trees:
-                continue
-
-            if (bx, by) not in trees:
-                continue
-
-            num_squares += 1
+        max_y = height - ty - 1
+        if not with_rotations:
+            max_y = 0
+        if max_y < 0:
+            continue
+            
+        for dx in 1..max_x:
+            for dy in 0..max_y:
+                if is_square(tx, ty, dx, dy):
+                    num_squares += 1
 
     return num_squares
 
+export fn part1(input):
+    return solve(input, false)
+
 export fn part2(input):
-    pass
+    return solve(input, true)
 
 if is_main():
     aoc.solve(3, part1, part2)
