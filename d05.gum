@@ -85,7 +85,23 @@ export fn part1(input):
     return sum
 
 export fn part2(input):
-    pass
+    buttons = parse_buttons(input)
+    visited = {0}
+    while true:
+        new_visited = {}
+        for n in visited:
+            for button in buttons:
+                m = button.press(n)
+                if m > 9999:
+                    continue
+                new_visited.add(button.press(n))
+        if visited.num() == new_visited.num():
+            break
+        visited = new_visited
+    sum = 0
+    for n in visited:
+        sum += n
+    return sum
 
 if is_main():
     aoc.solve(5, part1, part2)

@@ -61,3 +61,4 @@ test(4, 2, d04.part2, 2, 16)
 # Day 5
 import d05
 test(5, 1, d05.part1, 1, 4268)
+test(5, 2, d05.part2, 1, 35332647)
