@@ -1,0 +1,91 @@
+import aoc
+import math
+
+class ButtonAppend:
+    init(n):
+        self.n = n
+
+    fn press(m):
+        return m * 10 + self.n
+
+class ButtonMultiply:
+    init(n):
+        self.n = n
+
+    fn press(m):
+        return m * self.n
+
+class ButtonDivide:
+    init(n):
+        self.n = n
+
+    fn press(m):
+        return math.trunc(m / self.n)
+
+class ButtonReplace:
+    init(a, b):
+        self.a = a
+        self.diff = b - a
+
+    fn press(m):
+        n = m
+        k = 1
+        while true:
+            if math.mod(n, 10) == self.a:
+                m += self.diff * k
+            n = math.trunc(n / 10)
+            k *= 10
+            if n == 0: break
+        return m
+
+class ButtonOct:
+    fn press(m):
+        n = m
+        m = 0
+        k = 1
+        while n > 0:
+            m += math.mod(n, 8) * k
+            n = math.trunc(n / 8)
+            k *= 10
+        return m
+
+class ButtonBackspace:
+    fn press(m):
+        return math.trunc(m / 10)
+
+fn parse_buttons(input):
+    buttons = []
+    for button in input.split(" "):
+        if button == "[oct]":
+            buttons.add(ButtonOct())
+        elif button == "[bksp]":
+            buttons.add(ButtonBackspace())
+        elif button[1] == "*":
+            buttons.add(ButtonMultiply(int(button[2])))
+        elif button[1] == "/":
+            buttons.add(ButtonDivide(int(button[2])))
+        elif button[2] == "-":
+            buttons.add(ButtonReplace(int(button[1]), int(button[4])))
+        else:
+            buttons.add(ButtonAppend(int(button[1])))
+    return buttons
+
+export fn part1(input):
+    buttons = parse_buttons(input)
+    visited = {0}
+    for i in 0...3:
+        new_visited = {}
+        for n in visited:
+            for button in buttons:
+                new_visited.add(button.press(n))
+        visited = new_visited
+    sum = 0
+    for n in visited:
+        sum += n
+    return sum
+
+export fn part2(input):
+    pass
+
+if is_main():
+    aoc.solve(5, part1, part2)
