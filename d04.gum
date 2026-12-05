@@ -1,0 +1,55 @@
+import aoc
+import math
+
+fn solve(barcode):
+    n = barcode.len() 
+    for m in 1...n:
+        wildcards = []
+        
+        for i in 0...m:
+            wildcards.add({})
+
+        # All non-wildcards must match.
+        all_match = true
+
+        for i in 0...n:
+            j = math.mod(i, m)
+            color = barcode[i]
+            instr = barcode[j]
+
+            if color == "?":
+                pass
+            elif instr == "?":
+                wildcards[j].add(color)
+            elif color != instr:
+                all_match = false
+                break
+                
+        if not all_match:
+            continue
+
+        # All the wildcards must be assignable to a single value.
+        all_assignable = true
+
+        for ws in wildcards:
+            if ws.num() > 1:
+                all_assignable = false
+                break
+
+        if not all_assignable:
+            continue
+
+        return m
+    return n
+
+export fn part1(input):
+    result = 0
+    for barcode in input.split("\r\n"):
+        result += solve(barcode)
+    return result
+
+export fn part2(input):
+    return solve("".join(input.split("\r\n")))
+
+if is_main():
+    aoc.solve(4, part1, part2)

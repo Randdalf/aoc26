@@ -56,3 +56,4 @@ test(3, 2, d03.part2, 18, 196)
 # Day 4
 import d04
 test(4, 1, d04.part1, 1, 16)
+test(4, 2, d04.part2, 2, 16)
