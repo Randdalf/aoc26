@@ -91,18 +91,20 @@ export fn part1(input):
 export fn part2(input):
     buttons = parse_buttons(input)
     visited = {0}
+    novel = {0}
     while true:
-        new_visited = {}
-        for n in visited:
-            new_visited.add(n)
+        new_novel = {}
+        for n in novel:
             for button in buttons:
                 m = button.press(n)
                 if m > 9999:
                     continue
-                new_visited.add(button.press(n))
-        if visited.num() == new_visited.num():
+                if m not in visited:
+                    new_novel.add(m)
+                    visited.add(m)
+        if new_novel.num() < 1:
             break
-        visited = new_visited
+        novel = new_novel
     return sum(visited)
 
 if is_main():
