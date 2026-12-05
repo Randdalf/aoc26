@@ -70,19 +70,23 @@ fn parse_buttons(input):
             buttons.add(ButtonAppend(int(button[1])))
     return buttons
 
+fn sum(numbers):
+    result = 0
+    for n in numbers:
+        result += n
+    return result
+
 export fn part1(input):
     buttons = parse_buttons(input)
     visited = {0}
     for i in 0...3:
         new_visited = {}
         for n in visited:
+            new_visited.add(n)
             for button in buttons:
                 new_visited.add(button.press(n))
         visited = new_visited
-    sum = 0
-    for n in visited:
-        sum += n
-    return sum
+    return sum(visited)
 
 export fn part2(input):
     buttons = parse_buttons(input)
@@ -90,6 +94,7 @@ export fn part2(input):
     while true:
         new_visited = {}
         for n in visited:
+            new_visited.add(n)
             for button in buttons:
                 m = button.press(n)
                 if m > 9999:
@@ -98,10 +103,7 @@ export fn part2(input):
         if visited.num() == new_visited.num():
             break
         visited = new_visited
-    sum = 0
-    for n in visited:
-        sum += n
-    return sum
+    return sum(visited)
 
 if is_main():
     aoc.solve(5, part1, part2)
